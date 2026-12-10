@@ -15,21 +15,16 @@ import com.kycbypasser.app.ui.screen.DashboardScreen
 import com.kycbypasser.app.ui.screen.TargetsScreen
 import com.kycbypasser.app.ui.screen.MediaScreen
 import com.kycbypasser.app.ui.screen.SettingsScreen
-import com.kycbypasser.app.ui.screen.DocumentGeneratorScreen
 import com.kycbypasser.app.ui.theme.CardBackground
 import com.kycbypasser.app.ui.theme.CyanAccent
 
-/**
- * Main activity with bottom navigation between the main screens.
- * Creates shared KycState that all screens read/write.
- */
 class MainActivity : ComponentActivity() {
 
     private enum class Screen {
         DASHBOARD,
         TARGETS,
         MEDIA,
-        DOCUMENT_GENERATOR,  // NEW: Document generator from top KYC bypassers
+        DOCUMENT_GENERATOR,
         SETTINGS
     }
 
@@ -37,7 +32,6 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // Create shared state that persists across all screens
         val state = KycState(this)
 
         setContent {
@@ -85,7 +79,7 @@ class MainActivity : ComponentActivity() {
                                 onClick = { currentScreen = Screen.MEDIA }
                             )
                             NavigationBarItem(
-                                icon = { Icon(Icons.Default.Description, "Documents") },
+                                icon = { Icon(Icons.Default.EditNote, "Documents") },
                                 label = { Text("Documents") },
                                 selected = currentScreen == Screen.DOCUMENT_GENERATOR,
                                 onClick = { currentScreen = Screen.DOCUMENT_GENERATOR }
@@ -106,9 +100,16 @@ class MainActivity : ComponentActivity() {
                     ) {
                         when (currentScreen) {
                             Screen.DASHBOARD -> DashboardScreen(state)
-                            Screen.TARGETS -> TargetsScreen(state)
+                            Screen.TARGETS -> TargetsScreen(packageManager)
                             Screen.MEDIA -> MediaScreen(state)
-                            Screen.DOCUMENT_GENERATOR -> DocumentGeneratorScreen(state)
+                            Screen.DOCUMENT_GENERATOR -> {
+                                Box(
+                                    modifier = Modifier.fillMaxSize(),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Text("Documents screen unavailable")
+                                }
+                            }
                             Screen.SETTINGS -> SettingsScreen(state)
                         }
                     }
