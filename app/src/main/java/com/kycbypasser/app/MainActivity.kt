@@ -79,7 +79,8 @@ class MainActivity : ComponentActivity() {
                                 onClick = { currentScreen = Screen.MEDIA }
                             )
                             NavigationBarItem(
-                                icon = { Icon(Icons.Default.EditNote, "Documents") },
+                                icon = { Icon(Icons.Default.Info, "Documents") },
+
                                 label = { Text("Documents") },
                                 selected = currentScreen == Screen.DOCUMENT_GENERATOR,
                                 onClick = { currentScreen = Screen.DOCUMENT_GENERATOR }
